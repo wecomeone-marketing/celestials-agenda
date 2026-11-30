@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Larnaka Magazine Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#F6F5F2; --paper-2:#EDEBE6; --ink:#15171C; --muted:#67645D; --rule:#D8D5CE;
+  --accent:#C8741A; --accent-ink:#9A560E; --sea:#17313F; --sea-ink:#F3EFE7; --band:#ECE5D8;
+  --ok:#2F6E4F; --ok-bg:#E2EEE7;
+  --display:"EB Garamond","Garamond",Georgia,serif;
+  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --wrap:1180px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#111317; --paper-2:#181B20; --ink:#ECE9E3; --muted:#9C988F; --rule:#2B2E34;
+    --accent:#EE9A3C; --accent-ink:#F2AC5C; --sea:#0E2230; --sea-ink:#F3EFE7; --band:#1B1F25;
+    --ok:#7CC39E; --ok-bg:#16291F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#111317; --paper-2:#181B20; --ink:#ECE9E3; --muted:#9C988F; --rule:#2B2E34;
+  --accent:#EE9A3C; --accent-ink:#F2AC5C; --sea:#0E2230; --sea-ink:#F3EFE7; --band:#1B1F25;
+  --ok:#7CC39E; --ok-bg:#16291F;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.label b{color:var(--accent-ink);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.05}
+h1 em,h2 em{font-style:italic;color:var(--accent-ink)}
+p{margin:0}
+
+/* Top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;height:64px;gap:16px}
+.mast{order:1;font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.02em;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.mast small{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{order:2;margin-left:auto}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav a,nav .soon{font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap}
+nav a{transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+nav .soon{opacity:.45;cursor:default}
+.menu-btn{order:3;display:none;position:relative;width:40px;height:40px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+.menu-btn span{position:absolute;left:9px;right:9px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s,top .25s}
+.menu-btn span:nth-child(1){top:13px}.menu-btn span:nth-child(2){top:19px}.menu-btn span:nth-child(3){top:25px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:19px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){top:19px;transform:rotate(-45deg)}
+.lang{order:4;display:flex;align-items:center;gap:6px;margin-left:28px;font-size:13px;color:var(--muted)}
+.lang button{background:none;border:0;padding:6px 2px;font:600 13px var(--body);letter-spacing:.08em;color:var(--muted);cursor:pointer}
+.lang button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+@media (min-width:1041px){nav[hidden]{display:block!important}}
+@media (max-width:1040px){
+  .menu-btn{display:block;margin-left:auto}
+  .lang{margin-left:16px}
+  nav{position:absolute;top:64px;left:0;right:0;margin:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+  nav ul{flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px}
+  nav li a,nav li .soon{display:block;padding:14px 0;font-family:var(--display);font-size:26px;color:var(--ink);border-bottom:1px solid var(--rule)}
+  nav a.on{box-shadow:none;color:var(--accent-ink)}
+}
+@media (max-width:480px){.mast small{display:none}}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap;border:1px solid var(--rule);color:var(--muted)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.review{color:var(--accent-ink);border-color:var(--accent)}
+.pill.approved{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+
+/* Overview */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(48px,7vw,88px)}
+.hero h1{font-size:clamp(44px,6.4vw,88px);letter-spacing:-.02em;line-height:.98;margin-block:20px 24px;max-width:14ch}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:46ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--ink)}
+.facts div{padding:18px 20px 0 0}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:6px 0 0;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+@media (max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+.band{background:var(--band);padding-block:clamp(56px,8vw,104px)}
+.shead{display:grid;grid-template-columns:220px 1fr;gap:16px clamp(24px,5vw,64px);margin-bottom:40px}
+.shead h2{font-size:clamp(36px,5vw,60px)}
+.shead .intro{grid-column:2;color:var(--muted);max-width:56ch}
+@media (max-width:760px){.shead{grid-template-columns:1fr}.shead .intro{grid-column:1}}
+.stages{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.stage{display:grid;grid-template-columns:64px 1fr auto 28px;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+a.stage:hover h3{color:var(--accent-ink)}
+.stage.off{opacity:.6}
+.snum{font-family:var(--display);font-size:30px;color:var(--accent-ink);line-height:1}
+.stxt h3{font-size:26px;transition:color .2s}
+.stxt p{font-size:15px;color:var(--muted);margin-top:4px}
+.go{font-size:20px;color:var(--accent-ink)}
+@media (max-width:600px){.stage{grid-template-columns:44px 1fr;row-gap:10px}.stage .pill{grid-column:2;justify-self:start}.go{display:none}}
+
+/* Stage page */
+.phead{padding-block:clamp(40px,7vw,88px) clamp(28px,4vw,48px);border-bottom:1px solid var(--ink)}
+.phead h1{font-size:clamp(42px,6vw,80px);letter-spacing:-.02em;margin-block:18px 22px}
+.pmeta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.pmeta .date{font-size:14px;color:var(--muted)}
+.brief{padding-bottom:clamp(48px,7vw,96px)}
+.bsec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px clamp(24px,5vw,64px);padding-block:clamp(36px,5vw,56px);border-bottom:1px solid var(--rule)}
+.bhead{display:flex;flex-direction:column;gap:8px}
+.bhead .num{font-family:var(--display);font-size:22px;color:var(--accent-ink);line-height:1}
+.bhead h2{font-size:clamp(26px,2.6vw,34px)}
+.bbody{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.bbody .lead{font-family:var(--display);font-size:clamp(21px,2vw,25px);line-height:1.35}
+.bbody .note{font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--accent)}
+.bbody h3.sub{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.bbody ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.bbody ul li::marker{color:var(--accent)}
+.principles{list-style:none;margin:0;padding:0;counter-reset:pr;border-top:1px solid var(--rule)}
+.principles li{counter-increment:pr;display:grid;grid-template-columns:36px 1fr;padding:12px 0;border-bottom:1px solid var(--rule)}
+.principles li::before{content:counter(pr);font-family:var(--display);font-size:20px;color:var(--accent-ink)}
+.tfd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule);padding-top:18px}
+.tfd h3{font-size:24px;font-style:italic;color:var(--accent-ink);margin-bottom:6px}
+.tfd p{font-size:15.5px;color:var(--muted)}
+@media (max-width:760px){.bsec{grid-template-columns:minmax(0,1fr)}.tfd{grid-template-columns:1fr}}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 16px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.approval{margin-top:clamp(40px,6vw,64px);padding:28px 32px;background:var(--sea);color:var(--sea-ink);display:flex;flex-direction:column;gap:8px}
+.approval .label{color:rgba(243,239,231,.65)}
+.approval .atext{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+
+/* Footer */
+footer{background:var(--sea);color:var(--sea-ink);padding-block:48px 56px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.contact{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:15px}
+.contact > span{display:flex;flex-direction:column;gap:2px}
+footer .label{color:rgba(243,239,231,.6)}
+.credit{text-align:right;font-size:13px;color:rgba(243,239,231,.7);line-height:1.5}
+.credit strong{color:var(--sea-ink);font-weight:600}
+.confidential{grid-column:1/-1;padding-top:20px;border-top:1px solid rgba(243,239,231,.18);font-size:12px;line-height:1.6;color:rgba(243,239,231,.6)}
+.confidential b{color:var(--sea-ink);font-weight:600}
+@media (min-width:1024px){.contact{flex-wrap:nowrap;gap:28px;white-space:nowrap;font-size:14px}}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}.credit{text-align:left}}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mast" href="#overview">Larnaka <small data-el="Εκδοτικό έργο">Editorial project</small></a>
+    <nav id="nav" hidden><ul><li><a href="#overview" data-page="overview" data-el="Επισκόπηση">Overview</a></li><li><a href="#brief" data-page="brief" data-el="Δημιουργικό Brief">Creative Brief</a></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Λογότυπο">Masthead</span></span></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Οπτική κατεύθυνση">Visual Direction</span></span></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Τυπογραφία">Typography</span></span></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Σελιδοποιητικό πλέγμα">Editorial Grid</span></span></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Σύστημα εξωφύλλου">Cover System</span></span></li></ul></nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" id="langEl">GR</button><span aria-hidden="true">|</span><button type="button" id="langEn" class="on">ENG</button></div>
+  </div>
+</header>
+
+<main>
+
+<section class="page" id="p-overview" data-key="overview">
+  <div class="hero"><div class="wrap">
+    <p class="label" data-el="&lt;b&gt;Εκδοτικό έργο&lt;/b&gt; &amp;nbsp;/&amp;nbsp; Δήμος Λάρνακας"><b>Editorial project</b> &nbsp;/&nbsp; Municipality of Larnaka</p>
+    <h1 data-el="Δημιουργώντας το &lt;em&gt;Larnaka&lt;/em&gt;, Έκδοση 01.">Building <em>Larnaka</em>, Edition 01.</h1>
+    <p class="lede" data-el="Ο χώρος του έργου για το επενδυτικό περιοδικό Larnaka. Κάθε στάδιο της δουλειάς δημοσιεύεται εδώ για έλεγχο και έγκριση, ένα βήμα τη φορά.">The project space for the Larnaka investor magazine. Each stage of the work is published here for review and approval, one step at a time.</p>
+    <dl class="facts">
+      <div><dt data-el="Διαστάσεις">Format</dt><dd>220 × 300 mm</dd></div>
+      <div><dt data-el="Σελίδες">Pages</dt><dd>40</dd></div>
+      <div><dt data-el="Τιράζ">Print run</dt><dd data-el="200 + ψηφιακή">200 + digital</dd></div>
+      <div><dt data-el="Παράδοση">Delivery</dt><dd data-el="6 έως 8 εβδομάδες">6 to 8 weeks</dd></div>
+    </dl>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="shead">
+      <p class="label" data-el="Χρονοδιάγραμμα">Roadmap</p>
+      <h2 data-el="Στάδια του &lt;em&gt;έργου&lt;/em&gt;">Project <em>stages</em></h2>
+      <p class="intro" data-el="Κάθε στάδιο ελέγχεται από τον Δήμο. Μόλις εγκριθεί, ξεκινά το επόμενο και εμφανίζεται εδώ.">Each stage is reviewed by the Municipality. Once approved, the next stage begins and appears here.</p>
+    </div>
+    <ol class="stages"><li><a class="stage" href="#brief"><span class="snum">01</span><div class="stxt"><h3 data-el="Δημιουργικό Brief">Creative Brief</h3><p data-el="Κοινό, στόχοι, ύφος, μορφή και αρχές σχεδιασμού.">Audience, objectives, tone of voice, format and design principles.</p></div><span class="pill review" data-el="Υπό έγκριση">In review</span><span class="go" aria-hidden="true">&rarr;</span></a></li><li><div class="stage off"><span class="snum">02</span><div class="stxt"><h3 data-el="Λογότυπο">Masthead</h3><p data-el="Το όνομα Larnaka σχεδιασμένο ως λογότυπο του περιοδικού.">The Larnaka name designed as the magazine's logo.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">03</span><div class="stxt"><h3 data-el="Οπτική κατεύθυνση">Visual Direction</h3><p data-el="Χρωματική παλέτα, ύφος φωτογραφίας και ατμόσφαιρα.">Palette, photography style and mood.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">04</span><div class="stxt"><h3 data-el="Τυπογραφία">Typography</h3><p data-el="Γραμματοσειρές και στυλ κειμένου.">Typefaces and text styles.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">05</span><div class="stxt"><h3 data-el="Σελιδοποιητικό πλέγμα">Editorial Grid</h3><p data-el="Δομή σελίδας, στήλες και ενδεικτικές σελίδες.">Page structure, columns and sample layouts.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">06</span><div class="stxt"><h3 data-el="Σύστημα εξωφύλλου">Cover System</h3><p data-el="Πρότυπο εξωφύλλου για κάθε έκδοση.">A cover template for every edition.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li></ol>
+  </div></div>
+</section>
+
+<section class="page" id="p-brief" data-key="brief" hidden>
+  <div class="phead"><div class="wrap">
+    <p class="label" data-el="&lt;b&gt;Στάδιο 01&lt;/b&gt; &amp;nbsp;/&amp;nbsp; Δημιουργικό Brief"><b>Stage 01</b> &nbsp;/&nbsp; Creative Brief</p>
+    <h1 data-el="Το δημιουργικό &lt;em&gt;brief&lt;/em&gt;">The creative <em>brief</em></h1>
+    <div class="pmeta"><span class="pill review" data-el="Υπό έγκριση">In review</span><span class="date" data-el="Εκδόθηκε 30/11/2026">Issued 30/11/2026</span></div>
+  </div></div>
+  <div class="wrap brief"><section class="bsec"><div class="bhead"><span class="num">01</span><h2 data-el="Επισκόπηση έργου">Project overview</h2></div><div class="bbody"><p data-el="Το &lt;em&gt;Larnaka&lt;/em&gt; είναι ένα αγγλόφωνο περιοδικό υψηλών προδιαγραφών, που εκδίδεται από τον Δήμο Λάρνακας και παρουσιάζει την πόλη σε διεθνείς επενδυτές. Λειτουργεί επίσης ως δώρο κύρους για επίσημους επισκέπτες και ως διαχρονική καταγραφή της πόλης."><em>Larnaka</em> is a premium English language magazine, published by the Municipality of Larnaka, that presents the city to international investors. It also serves as a prestige gift for official visitors and a lasting record of the city.</p><p data-el="Η Έκδοση 01 αποτελείται από 40 σελίδες μαζί με το εξώφυλλο, τυπώνεται σε 200 αντίτυπα και κυκλοφορεί και σε διαδραστική ψηφιακή μορφή. Η παράδοση γίνεται σε 6 έως 8 εβδομάδες από την παραλαβή του τελικού, εγκεκριμένου περιεχομένου.">Edition 01 is 40 pages including the cover, printed in 200 copies and published as a digital interactive edition. Delivery is 6 to 8 weeks from receipt of final, approved content.</p></div></section><section class="bsec"><div class="bhead"><span class="num">02</span><h2 data-el="Κοινό">Audience</h2></div><div class="bbody"><p class="lead" data-el="Ο βασικός αναγνώστης είναι ένας διεθνής επενδυτής που αποφασίζει αν η Λάρνακα αξίζει πιο προσεκτική ματιά. Κάθε σελίδα γράφεται πρώτα για αυτόν.">The primary reader is an international investor deciding whether Larnaka deserves a closer look. Every page is written for that person first.</p><div class="tbl"><table><thead><tr><th data-el="Αναγνώστης">Reader</th><th data-el="Ποιοι είναι">Who they are</th><th data-el="Τι χρειάζονται από το περιοδικό">What they need from the magazine</th></tr></thead><tbody><tr><td data-el="Κύριος">Primary</td><td data-el="Επενδυτές, developers, family offices και εταιρείες που εξετάζουν βάση στην Κύπρο">Investors, developers, family offices and companies considering a base in Cyprus</td><td data-el="Ξεκάθαρους λόγους, πραγματικά στοιχεία, τα έργα σε εξέλιξη, με ποιον να επικοινωνήσουν">Clear reasons, real numbers, the projects underway, who to call</td></tr><tr><td data-el="Δευτερεύων">Secondary</td><td data-el="Διπλωματικές αποστολές, αδελφοποιημένες πόλεις, επίσημοι επισκέπτες">Diplomatic delegations, partner cities, official visitors</td><td data-el="Ένα αξιόπιστο και όμορφο πορτρέτο της πόλης που αξίζει να κρατήσουν">A credible, beautiful portrait of the city worth keeping</td></tr><tr><td data-el="Δευτερεύων">Secondary</td><td data-el="Επαγγελματίες και οικογένειες που εξετάζουν μετεγκατάσταση">Professionals and families considering relocation</td><td data-el="Πώς είναι η καθημερινότητα, τα σχολεία, οι υπηρεσίες και ο ελεύθερος χρόνος">What daily life, schools, services and leisure look like</td></tr><tr><td data-el="Δευτερεύων">Secondary</td><td data-el="Τοπικές επιχειρήσεις και κάτοικοι">Local businesses and residents</td><td data-el="Υπερηφάνεια για τον τρόπο που παρουσιάζεται η πόλη τους">Pride in how their city is presented</td></tr></tbody></table></div><p data-el="Το περιοδικό θα δίνεται κυρίως αυτοπροσώπως: σε συναντήσεις, εκθέσεις, πρεσβείες και επίσημες επισκέψεις. Η ψηφιακή έκδοση φτάνει σε όλους τους υπόλοιπους μέσω της ιστοσελίδας του Δήμου και του email.">The magazine will mostly be handed over in person: at meetings, trade fairs, embassies and official visits. The digital edition reaches everyone else through the Municipality's website and email.</p></div></section><section class="bsec"><div class="bhead"><span class="num">03</span><h2 data-el="Στόχος">Objective</h2></div><div class="bbody"><p class="lead" data-el="Το περιοδικό πετυχαίνει αν ένας επενδυτής το ολοκληρώσει και επικοινωνήσει με τον Δήμο.">The magazine succeeds if an investor finishes it and contacts the Municipality.</p><div class="tfd"><div><h3 data-el="Να σκεφτεί">Think</h3><p data-el="Η Λάρνακα είναι αξιόπιστη, καλά οργανωμένη και συνδεδεμένη, με πραγματικές ευκαιρίες που στηρίζονται σε στοιχεία.">Larnaka is credible, well run and connected, with real opportunities backed by numbers.</p></div><div><h3 data-el="Να νιώσει">Feel</h3><p data-el="Εμπιστοσύνη στην πόλη ως τόπο επένδυσης και έλξη προς αυτήν ως τόπο ζωής.">Confident in the city as a place to invest, and drawn to it as a place to live.</p></div><div><h3 data-el="Να κάνει">Do</h3><p data-el="Το επόμενο βήμα με τον Δήμο, και να κρατήσει το περιοδικό αντί να το αφήσει σε ένα δωμάτιο ξενοδοχείου.">Take the next step with the Municipality, and keep the magazine rather than leave it in a hotel room.</p></div></div></div></section><section class="bsec"><div class="bhead"><span class="num">04</span><h2 data-el="Τοποθέτηση και ύφος">Positioning and tone of voice</h2></div><div class="bbody"><p class="lead" data-el="Η Λάρνακα παρουσιάζεται ως η πύλη της Κύπρου: ο τόπος όπου οι επιχειρηματικές ευκαιρίες συναντούν την καλή ζωή, λίγα βήματα από τη θάλασσα.">Larnaka is presented as the gateway city of Cyprus: the place where business opportunity and a good life meet, a short walk from the sea.</p><p data-el="Η φωνή του περιοδικού είναι αυτή ενός σίγουρου οικοδεσπότη που συστήνει την πόλη σε έναν σοβαρό επισκέπτη.">The voice is that of a confident host introducing the city to a serious guest.</p><div class="tbl"><table><thead><tr><th data-el="Είμαστε">We are</th><th data-el="Δεν είμαστε">We are not</th></tr></thead><tbody><tr><td data-el="Σίγουροι, με στοιχεία και αριθμούς">Confident, backed by facts and numbers</td><td data-el="Υπερφίαλοι ή γεμάτοι υπερθετικούς">Boastful or full of superlatives</td></tr><tr><td data-el="Ζεστοί και ανθρώπινοι, με πραγματικούς ανθρώπους και τόπους">Warm and human, with real people and places</td><td data-el="Τουριστικό φυλλάδιο">A tourism brochure</td></tr><tr><td data-el="Σαφείς και περιεκτικοί, με σύντομους τίτλους">Clear and concise, short headlines</td><td data-el="Γραφειοκρατικοί ή με υπηρεσιακή ορολογία">Bureaucratic or written in official jargon</td></tr><tr><td data-el="Διεθνείς, σε βρετανικά αγγλικά">International, in British English</td><td data-el="Τοπικές αναφορές που ο αναγνώστης δεν μπορεί να παρακολουθήσει">Local insider talk the reader cannot follow</td></tr></tbody></table></div></div></section><section class="bsec"><div class="bhead"><span class="num">05</span><h2 data-el="Όνομα και λογότυπο">Name and masthead</h2></div><div class="bbody"><p class="lead" data-el="Το περιοδικό ονομάζεται &lt;em&gt;Larnaka&lt;/em&gt;, με k, όπως το γράφει ο Δήμος. Το όνομα της πόλης είναι το brand: απλό, ξεχωριστό και αναγνωρίσιμο στο εξωτερικό.">The magazine is called <em>Larnaka</em>, spelled with a k as the Municipality writes it. The city's name is the brand: simple, distinctive and recognisable abroad.</p><p data-el="Το λογότυπο πρέπει:">The masthead must:</p><ul><li data-el="να διαβάζεται καθαρά σε όλο το πλάτος του εξωφύλλου και σε μικρά μεγέθη στην ψηφιακή έκδοση">read clearly at full cover width and at small sizes in the digital edition</li><li data-el="να λειτουργεί πάνω σε φωτογραφίες, σε σκούρα και σε ανοιχτή εκδοχή">hold up over photography, in a dark version and a light version</li><li data-el="να συνοδεύεται από αριθμό έκδοσης (Έκδοση 01, 02 κ.ο.κ.), ώστε τα τεύχη να διαβάζονται ως σειρά">carry an edition number (Edition 01, 02 and so on) so issues read as a series</li><li data-el="να στέκεται δίπλα στη σφραγίδα του Δήμου χωρίς να ανταγωνίζεται μαζί της">sit comfortably beside the Municipality's seal without competing with it</li></ul><p class="note" data-el="Ένα σύντομο σλόγκαν κάτω από το λογότυπο είναι προαιρετικό. Η φράση εργασίας «Invest. Live. Belong.» είναι προσωρινή μέχρι να εγκριθεί.">A short tagline under the masthead is optional. The working line "Invest. Live. Belong." is a placeholder until approved.</p></div></section><section class="bsec"><div class="bhead"><span class="num">06</span><h2 data-el="Μορφή και προδιαγραφές">Format and specifications</h2></div><div class="bbody"><p class="lead" data-el="Η σελίδα έχει διαστάσεις 220 × 300 mm, λίγο μεγαλύτερη από Α4, κάτι που δίνει στο περιοδικό πιο επιβλητική παρουσία.">The page is 220 × 300 mm, slightly larger than A4, which gives the magazine a stronger presence in the hand.</p><div class="tbl"><table><thead><tr><th data-el="Στοιχείο">Item</th><th data-el="Προδιαγραφή">Specification</th></tr></thead><tbody><tr><td data-el="Διαστάσεις">Trim size</td><td data-el="220 × 300 mm (πλάτος × ύψος)">220 × 300 mm (width × height)</td></tr><tr><td data-el="Σελίδες">Pages</td><td data-el="40 μαζί με το εξώφυλλο">40 including cover</td></tr><tr><td data-el="Χαρτί εσωτερικού">Inner paper</td><td data-el="ArtMatte 120 g">ArtMatte 120 g</td></tr><tr><td data-el="Χαρτί εξωφύλλου">Cover paper</td><td data-el="ArtMatte 350 g">ArtMatte 350 g</td></tr><tr><td data-el="Βιβλιοδεσία">Binding</td><td data-el="Καρφίτσα">Saddle stitched</td></tr><tr><td data-el="Τιράζ">Print run</td><td data-el="200 αντίτυπα">200 copies</td></tr><tr><td data-el="Ψηφιακή">Digital</td><td data-el="Διαδραστική έκδοση για την ιστοσελίδα του Δήμου">Interactive edition for the Municipality's website</td></tr><tr><td data-el="Γλώσσα">Language</td><td data-el="Αγγλικά (βρετανική ορθογραφία)">English (British spelling)</td></tr><tr><td data-el="Ξάκρισμα">Bleed</td><td data-el="3 mm, προς επιβεβαίωση με το τυπογραφείο">3 mm, to be confirmed with the printing house</td></tr></tbody></table></div></div></section><section class="bsec"><div class="bhead"><span class="num">07</span><h2 data-el="Αρχές σχεδιασμού και δεσμεύσεις">Design principles and mandatories</h2></div><div class="bbody"><p class="lead" data-el="Ο Δήμος δεν διαθέτει οδηγίες ταυτότητας, οπότε η ταυτότητα του περιοδικού θέτει τους δικούς της κανόνες. Πέντε αρχές καθοδηγούν κάθε σελίδα:">The Municipality has no brand guidelines, so the magazine's identity sets its own rules. Five principles guide every page:</p><ol class="principles"><li data-el="&lt;b&gt;Η φωτογραφία πρωταγωνιστεί.&lt;/b&gt; Μεγάλες, πραγματικές εικόνες της Λάρνακας, ποτέ γενικές φωτογραφίες αρχείου."><b>Photography leads.</b> Large, real images of Larnaka, never generic stock.</li><li data-el="&lt;b&gt;Ο χώρος δείχνει ποιότητα.&lt;/b&gt; Γενναιόδωρα περιθώρια και λευκός χώρος, ήρεμος ρυθμός."><b>Space signals quality.</b> Generous margins and white space, an unhurried rhythm.</li><li data-el="&lt;b&gt;Οι αριθμοί γίνονται εικόνα.&lt;/b&gt; Τα βασικά στοιχεία παρουσιάζονται με καθαρά infographics, όχι χαμένα μέσα στο κείμενο."><b>Numbers become visuals.</b> Key figures shown as clear infographics, not buried in text.</li><li data-el="&lt;b&gt;Συγκρατημένο χρώμα.&lt;/b&gt; Τόνοι θάλασσας και πέτρας, με ένα χρώμα έμφασης από το πορτοκαλί της σφραγίδας του Δήμου."><b>Restrained colour.</b> Sea and stone tones, with one accent drawn from the orange of the Municipality's seal.</li><li data-el="&lt;b&gt;Σχεδιασμένο να επαναλαμβάνεται.&lt;/b&gt; Κάθε στοιχείο λειτουργεί και για τις επόμενες εκδόσεις, όχι μόνο για αυτή."><b>Built to repeat.</b> Every element works for future editions, not just this one.</li></ol><h3 class="sub" data-el="Δεσμεύσεις">Mandatories</h3><ul><li data-el="Η σφραγίδα του Δήμου εμφανίζεται αναλλοίωτη στο εξώφυλλο και στο οπισθόφυλλο.">The Municipality's seal appears unaltered on the front and back covers.</li><li data-el="Κάθε φωτογραφία είναι αδειοδοτημένη ή παρέχεται από τον Δήμο, με αναφορές στη σελίδα ταυτότητας της έκδοσης.">Every photograph is licensed or supplied by the Municipality, with credits on the imprint page.</li><li data-el="Κείμενο όχι μικρότερο από 9,5 pt, με έντονη αντίθεση για εύκολη ανάγνωση.">Body text no smaller than 9.5 pt, with strong contrast for easy reading.</li><li data-el="Μια μικρή αναφορά της Wecomeone Marketing And Comms στη σελίδα ταυτότητας, όπως συμφωνήθηκε στην πρόταση. Καμία άλλη αναφορά γραφείου.">A small design credit for Wecomeone Marketing And Comms on the imprint page, as agreed in the proposal. No other agency branding.</li></ul></div></section><section class="bsec"><div class="bhead"><span class="num">08</span><h2 data-el="Δομή περιεχομένου">Editorial structure</h2></div><div class="bbody"><p class="lead" data-el="Η έκδοση ξεκινά από την επενδυτική πρόταση και καταλήγει στον τρόπο ζωής, σε έξι ενότητες και 22 θέματα που συμφωνήθηκαν με τον Δήμο.">The edition runs from the investor case to the lifestyle pitch, in six sections and 22 article ideas agreed with the Municipality.</p><div class="tbl"><table><thead><tr><th data-el="Ενότητα">Section</th><th data-el="Άρθρα">Articles</th><th data-el="Ρόλος στο περιοδικό">Role in the magazine</th></tr></thead><tbody><tr><td data-el="Εισαγωγή">Opening</td><td data-el="1">1</td><td data-el="Μήνυμα του Δημάρχου: το καλωσόρισμα και το όραμα του Δήμου">Message from the Mayor: the Municipality's welcome and vision</td></tr><tr><td data-el="Επένδυση">Invest</td><td data-el="8">8</td><td data-el="Η βασική επενδυτική πρόταση: λόγοι, αριθμοί, έργα, φορολογία, ειδικοί και επιχειρηματίες">The core investor case: reasons, numbers, projects, tax, expert and business voices</td></tr><tr><td data-el="Χρήσιμο να γνωρίζετε">Must knows</td><td data-el="4">4</td><td data-el="Βασικά στοιχεία: ασφάλεια, τουριστικές επενδύσεις, υπηρεσίες, διαδίκτυο">Fast facts: safety, tourism investment, services, internet</td></tr><tr><td data-el="Ζωή">Live</td><td data-el="2">2</td><td data-el="Μετεγκατάσταση και καθημερινότητα δίπλα στη θάλασσα">Relocation and everyday life by the sea</td></tr><tr><td data-el="Ελεύθερος χρόνος">Leisure</td><td data-el="5">5</td><td data-el="Πάρκα, αγορές, καταδύσεις, θαλάσσια σπορ, kite surfing">Parks, shopping, diving, watersports, kite surfing</td></tr><tr><td data-el="Ανακάλυψη">Discover</td><td data-el="2">2</td><td data-el="Κληρονομιά και το όραμα της πόλης για την επόμενη δεκαετία">Heritage and the city's vision for the next decade</td></tr></tbody></table></div><p data-el="Γύρω από τα άρθρα βρίσκονται το εξώφυλλο, η σελίδα περιεχομένων, η σελίδα ταυτότητας της έκδοσης και ένα οπισθόφυλλο με τα στοιχεία επικοινωνίας του Δήμου. Ορισμένα θέματα ενδέχεται να μοιραστούν κοινές σελίδες, ώστε το περιοδικό να παραμείνει στις 40 σελίδες. Το αναλυτικό πλάνο σελίδων ακολουθεί στο στάδιο του σελιδοποιητικού πλέγματος.">Around the articles sit the cover, contents page, imprint page and a back cover with Municipality contacts. Some topics may share spreads to stay within 40 pages; the page by page plan follows in the editorial grid stage.</p></div></section><section class="bsec"><div class="bhead"><span class="num">09</span><h2 data-el="Έγκριση και επόμενα βήματα">Approval and next steps</h2></div><div class="bbody"><p class="lead" data-el="Με την έγκριση του brief, η δημιουργική ομάδα προχωρά στο λογότυπο: τρεις σχεδιαστικές προτάσεις για το όνομα &lt;em&gt;Larnaka&lt;/em&gt;, η καθεμία παρουσιασμένη σε εξώφυλλο.">Once this brief is approved, the creative team moves to the masthead: three design routes for the <em>Larnaka</em> name, each shown on a cover.</p><h3 class="sub" data-el="Ανοιχτά θέματα">Open questions</h3><ul class="q"><li data-el="Σλόγκαν κάτω από το λογότυπο: ναι ή όχι, και ποια φράση;">Keep a tagline under the masthead, and if so, which line?</li><li data-el="Ποιος παρέχει τις φωτογραφίες: το αρχείο του Δήμου, νέα φωτογράφιση ή και τα δύο; Η φωτογράφιση δεν περιλαμβάνεται στο τρέχον αντικείμενο.">Who supplies the photography: the Municipality's archive, a new shoot, or both? A shoot is not in the current scope.</li><li data-el="Επιβεβαίωση των διαστάσεων 220 × 300 mm από το τυπογραφείο.">Printing house confirms the 220 × 300 mm format.</li><li data-el="Όνομα του υπεύθυνου επικοινωνίας του Δήμου για το έργο.">Name of the Municipality's single contact person for the project.</li></ul></div></section>
+    <div class="approval">
+      <p class="label" data-el="Έγκριση">Approval</p>
+      <p class="atext" data-el="Αναμένεται έγκριση εκ μέρους του Δήμου Λάρνακας.">Awaiting approval on behalf of the Municipality of Larnaka.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="contact">
+      <span><span class="label">Email</span>hello@wecomeone.me</span>
+      <span><span class="label" data-el="Τηλέφωνο">Phone</span>+357 99007611</span>
+      <span><span class="label" data-el="Ιστοσελίδα">Web</span>wecomeone.me</span>
+      <span><span class="label" data-el="Γραφείο">Office</span><span data-el="Αγίου Λαζάρου 40, 6020, Λάρνακα, Κύπρος">Agiou Lazarou 40, 6020, Larnaka, Cyprus</span></span>
+    </div>
+    <p class="credit" data-el="Ετοιμάστηκε από &lt;strong&gt;Wecomeone Marketing And Comms&lt;/strong&gt;&lt;br&gt;A.A. MARKETING AND COMMS LTD">Prepared by <strong>Wecomeone Marketing And Comms</strong><br>A.A. MARKETING AND COMMS LTD</p>
+    <p class="confidential" data-el="&lt;b&gt;Εμπιστευτικό.&lt;/b&gt; Το παρόν έγγραφο προορίζεται αποκλειστικά για τον Δήμο Λάρνακας. Απαγορεύεται η κοινοποίηση, αντιγραφή ή διανομή του χωρίς τη γραπτή συγκατάθεση της A.A. MARKETING AND COMMS LTD. &amp;copy; 2026"><b>Confidential.</b> This document is intended solely for the Municipality of Larnaka. It may not be shared, copied or distributed without the written consent of A.A. MARKETING AND COMMS LTD. &copy; 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav'), cur='en', page='overview';
+  var mq=window.matchMedia('(max-width:1040px)');
+  var titles={en:'Larnaka Magazine Studio',el:'Larnaka: Εκδοτικό έργο'};
+  var labels={en:['Menu','Close'],el:['Μενού','Κλείσιμο']};
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var keys=pages.map(function(p){return p.dataset.key;});
+
+  function setMenu(open){
+    nav.hidden=!open; btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',labels[cur][open?1:0]);
+  }
+  function syncMenu(){ if(mq.matches) setMenu(false); else nav.hidden=false; }
+
+  function setLang(l){
+    cur=l;
+    document.querySelectorAll('[data-el]').forEach(function(el){
+      if(el.dataset.en===undefined) el.dataset.en=el.innerHTML;
+      el.innerHTML = l==='el' ? el.dataset.el : el.dataset.en;
+    });
+    document.documentElement.lang = l==='el' ? 'el' : 'en';
+    document.title=titles[l];
+    document.getElementById('langEl').classList.toggle('on',l==='el');
+    document.getElementById('langEn').classList.toggle('on',l==='en');
+    document.getElementById('langEl').setAttribute('aria-pressed',String(l==='el'));
+    document.getElementById('langEn').setAttribute('aria-pressed',String(l==='en'));
+    btn.setAttribute('aria-label',labels[l][nav.hidden?0:1]);
+    try{localStorage.setItem('lk-studio-lang',l);}catch(e){}
+  }
+
+  function show(k, scroll){
+    if(keys.indexOf(k)<0) k='overview';
+    page=k;
+    pages.forEach(function(p){p.hidden = p.dataset.key!==k;});
+    nav.querySelectorAll('a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===k);});
+    if(scroll!==false) window.scrollTo(0,0);
+  }
+
+  function route(){
+    var parts=(location.hash||'').replace('#','').toLowerCase().split('.');
+    var k='overview';
+    parts.forEach(function(p){
+      if(p==='gr'||p==='el'){ if(cur!=='el') setLang('el'); }
+      else if(p==='en'||p==='eng'){ if(cur!=='en') setLang('en'); }
+      else if(keys.indexOf(p)>=0){ k=p; }
+    });
+    show(k);
+  }
+
+  document.querySelectorAll('[data-el]').forEach(function(el){el.dataset.en=el.innerHTML;});
+  document.getElementById('langEl').addEventListener('click',function(){setLang('el');});
+  document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
+  btn.addEventListener('click',function(){setMenu(nav.hidden);});
+  nav.addEventListener('click',function(e){ if(e.target.closest('a') && mq.matches) setMenu(false); });
+  mq.addEventListener ? mq.addEventListener('change',syncMenu) : mq.addListener(syncMenu);
+  window.addEventListener('hashchange',route);
+
+  syncMenu();
+  try{ var s=localStorage.getItem('lk-studio-lang'); if(s==='el') setLang('el'); }catch(e){}
+  route();
+})();
+
+</script>
+</body>
+</html>
