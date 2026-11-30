@@ -119,6 +119,43 @@ a.stage:hover h3{color:var(--accent-ink)}
 .go{font-size:20px;color:var(--accent-ink)}
 @media (max-width:600px){.stage{grid-template-columns:44px 1fr;row-gap:10px}.stage .pill{grid-column:2;justify-self:start}.go{display:none}}
 
+/* Overview: purpose, contents, scope, process */
+.osec{padding-block:clamp(56px,8vw,104px)}
+.oquote{margin-top:40px;font-family:var(--display);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.25;color:var(--accent-ink);max-width:32ch}
+.otoc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--ink)}
+.otoc .part{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:36px 0 12px;border-bottom:1px solid var(--ink)}
+.otoc .part h3{font-size:clamp(26px,2.6vw,32px)}
+.otoc .item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.otoc .feature{grid-column:1/-1}
+.otoc .n{font-family:var(--display);font-size:24px;line-height:1;color:var(--accent-ink)}
+.otoc h4{margin:0;font-family:var(--display);font-weight:500;font-size:21px;line-height:1.2}
+.otoc .item p{font-size:15px;color:var(--muted);margin-top:4px}
+.osec .note{margin-top:28px;font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--accent);max-width:760px}
+.oscope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.svc{padding:32px 32px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:16px}
+.svc:nth-child(even){padding:32px 0 32px 32px;border-left:1px solid var(--rule)}
+.svc h3{font-size:clamp(26px,2.6vw,32px)}
+.svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:15px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px}
+.svc .fine{font-size:15px;color:var(--muted)}
+.specs{margin-top:48px;background:var(--paper-2);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.spec{padding:20px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.spec:last-child{border-right:0}
+.spec strong{font-family:var(--display);font-size:24px;font-weight:500;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;counter-reset:st}
+.steps li{counter-increment:st;display:flex;flex-direction:column;gap:10px}
+.steps li::before{content:"Step " counter(st);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);padding-bottom:14px;border-bottom:2px solid var(--ink)}
+html[lang="el"] .steps li::before{content:"Βήμα " counter(st)}
+.steps h3{font-size:24px}
+.steps p{font-size:15px;color:var(--muted)}
+.timeline{margin-top:48px;padding-top:28px;border-top:1px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(24px,5vw,64px);align-items:baseline}
+.timeline .big{white-space:nowrap;font-family:var(--display);font-size:clamp(40px,5vw,60px);line-height:1}
+.timeline .big em{font-style:italic;color:var(--accent-ink)}
+.timeline p:last-child{color:var(--muted);max-width:60ch}
+.timeline strong{color:var(--ink);font-weight:600}
+@media (max-width:900px){.specs{grid-template-columns:repeat(3,minmax(0,1fr))}.spec:nth-child(3){border-right:0}.spec:nth-child(-n+3){border-bottom:1px solid var(--rule)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.otoc,.oscope{grid-template-columns:minmax(0,1fr)}.svc,.svc:nth-child(even){padding:28px 0;border-left:0}.timeline{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)}.spec:nth-child(even){border-right:0!important}.spec:nth-last-child(-n+2){border-bottom:0}.steps{grid-template-columns:minmax(0,1fr)}}
 /* Stage page */
 .phead{padding-block:clamp(40px,7vw,88px) clamp(28px,4vw,48px);border-bottom:1px solid var(--ink)}
 .phead h1{font-size:clamp(42px,6vw,80px);letter-spacing:-.02em;margin-block:18px 22px}
@@ -238,6 +275,84 @@ footer .label{color:rgba(243,239,231,.6)}
     </div>
     <p class="label sgroup" data-el="Εκδοτική ταυτότητα">Editorial identity</p><ol class="stages"><li><a class="stage" href="#brief"><span class="snum">01</span><div class="stxt"><h3 data-el="Δημιουργικό Brief">Creative Brief</h3><p data-el="Κοινό, στόχοι, ύφος, μορφή και αρχές σχεδιασμού.">Audience, objectives, tone of voice, format and design principles.</p></div><span class="pill review" data-el="Υπό έγκριση">In review</span><span class="go" aria-hidden="true">&rarr;</span></a></li><li><div class="stage off"><span class="snum">02</span><div class="stxt"><h3 data-el="Λογότυπο">Masthead</h3><p data-el="Το όνομα Larnaka σχεδιασμένο ως λογότυπο του περιοδικού.">The Larnaka name designed as the magazine's logo.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">03</span><div class="stxt"><h3 data-el="Οπτική κατεύθυνση">Visual Direction</h3><p data-el="Χρωματική παλέτα, ύφος φωτογραφίας και ατμόσφαιρα.">Palette, photography style and mood.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">04</span><div class="stxt"><h3 data-el="Τυπογραφία">Typography</h3><p data-el="Γραμματοσειρές και στυλ κειμένου.">Typefaces and text styles.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">05</span><div class="stxt"><h3 data-el="Σελιδοποιητικό πλέγμα">Editorial Grid</h3><p data-el="Δομή σελίδας, στήλες και ενδεικτικές σελίδες.">Page structure, columns and sample layouts.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">06</span><div class="stxt"><h3 data-el="Σύστημα εξωφύλλου">Cover System</h3><p data-el="Πρότυπο εξωφύλλου για κάθε έκδοση.">A cover template for every edition.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li></ol><p class="label sgroup" data-el="Επιμέλεια αγγλικού κειμένου">English proofreading</p><ol class="stages"><li><div class="stage off"><span class="snum">07</span><div class="stxt"><h3 data-el="Περιεχόμενο και επιμέλεια">Content and Proofreading</h3><p data-el="Τελικό περιεχόμενο από τον Δήμο: γραμματική και ορθογραφία, γλωσσική βελτίωση, συνέπεια ύφους και προσαρμογή τίτλων στη σελιδοποίηση.">Final content from the Municipality: grammar and spelling, language improvement, tone consistency and titles adapted for layout.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li></ol><p class="label sgroup" data-el="Σχεδιασμός περιοδικού">Magazine design</p><ol class="stages"><li><div class="stage off"><span class="snum">08</span><div class="stxt"><h3 data-el="Σελιδοποίηση περιοδικού">Magazine Layout</h3><p data-el="Σελιδοποίηση και των 40 σελίδων με οπτική ιεράρχηση και επεξεργασία εικόνων, με δύο κύκλους διορθώσεων.">Layout of all 40 pages with visual hierarchy and image treatment, with two revision rounds.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">09</span><div class="stxt"><h3 data-el="Αρχεία εκτύπωσης">Print Ready Files</h3><p data-el="Αρχεία έτοιμα για εκτύπωση, προεκτυπωτικές προσαρμογές και δοκίμιο τυπογραφείου.">Print ready files, pre press adjustments and a printer's proof.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li></ol><p class="label sgroup" data-el="Εκτύπωση και ψηφιακή έκδοση">Print and digital</p><ol class="stages"><li><div class="stage off"><span class="snum">10</span><div class="stxt"><h3 data-el="Εκτύπωση και παράδοση">Printing and Delivery</h3><p data-el="Συντονισμός παραγωγής εκτύπωσης και εκτύπωση 200 αντιτύπων.">Print production coordination and printing of 200 copies.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li><li><div class="stage off"><span class="snum">11</span><div class="stxt"><h3 data-el="Ψηφιακή έκδοση">Digital Edition</h3><p data-el="Διαδραστική ψηφιακή έκδοση, έτοιμη για την ιστοσελίδα του Δήμου.">Digital interactive edition, ready for the Municipality's website.</p></div><span class="pill upcoming" data-el="Επόμενο">Upcoming</span><span class="go" aria-hidden="true"></span></div></li></ol>
   </div></div>
+<div class="osec"><div class="wrap"><div class="shead"><p class="label" data-el="Σκοπός">Purpose</p><h2 data-el="Ο &lt;em&gt;σκοπός&lt;/em&gt; του περιοδικού">What the magazine <em>is for</em></h2><p class="intro" data-el="Δημιουργία ενός &lt;em&gt;επίσημου εργαλείου επικοινωνίας με επενδυτές&lt;/em&gt; και φορείς που εξετάζουν τη Λάρνακα.">First and foremost, a <em>communication tool for investors</em> and stakeholders considering Larnaka.</p></div><div class="tfd">
+          <div><h3 data-el="Διπλωματικό">Diplomatic</h3><p data-el="Ένα δώρο κύρους για επίσημους επισκέπτες, αντιπροσωπείες και αδελφοποιημένες πόλεις.">A prestige gift for distinguished visitors, delegations and partner cities.</p></div>
+          <div><h3 data-el="Πολιτιστικό">Cultural</h3><p data-el="Μια προσεγμένη καταγραφή της πόλης, της κληρονομιάς και των ανθρώπων της.">A refined documentation of the city, its heritage and its people.</p></div>
+          <div><h3 data-el="Θεσμικό">Institutional</h3><p data-el="Ένα μακροπρόθεσμο εργαλείο επικοινωνίας, σχεδιασμένο να συνεχιστεί σε μελλοντικές εκδόσεις.">A long term communication asset, designed to carry into future editions.</p></div>
+        </div><p class="oquote" data-el="Μια έκδοση που αποπνέει αξιοπιστία, ιστορία και όραμα για το μέλλον.">A publication that reflects credibility, heritage and forward vision.</p></div></div>
+<div class="osec band"><div class="wrap"><div class="shead"><p class="label" data-el="Περιεχόμενα">Contents</p><h2 data-el="Μέσα στο &lt;em&gt;περιοδικό&lt;/em&gt;">Inside the <em>magazine</em></h2><p class="intro" data-el="Προτεινόμενα άρθρα που βοηθούν στη διαμόρφωση της έκδοσης. Ο Δήμος επιλέγει, συντάσσει και παραδίδει το τελικό περιεχόμενο· εμείς αναλαμβάνουμε την επιμέλεια του αγγλικού κειμένου.">Suggested articles to help shape the edition. The Municipality selects, writes and supplies the final content; we proofread and refine the English.</p></div><div class="otoc">
+        <div class="item feature"><span class="n">1</span><div><h4 data-el="Μήνυμα του Δημάρχου">A message from the Mayor</h4><p data-el="Το καλωσόρισμα του Δήμου και το όραμά του για την πόλη.">The Municipality&#x27;s welcome and its vision for the city.</p></div></div>
+
+        <div class="part"><h3 data-el="Επένδυση">Invest</h3><span class="label" data-el="Η επενδυτική πρόταση">The investor case</span></div>
+        <div class="item"><span class="n">2</span><div><h4 data-el="Γιατί Λάρνακα">Why Larnaka</h4><p data-el="Τοποθεσία, διεθνές αεροδρόμιο, λιμάνι, συνδεσιμότητα και κόστος ζωής.">Location, international airport, port, connectivity and cost of living.</p></div></div>
+        <div class="item"><span class="n">3</span><div><h4 data-el="Η Λάρνακα σε αριθμούς">Larnaka in numbers</h4><p data-el="Βασικά οικονομικά, πληθυσμιακά και τουριστικά στοιχεία με μια ματιά.">Key economic, population and tourism figures at a glance.</p></div></div>
+        <div class="item"><span class="n">4</span><div><h4 data-el="Τα αναπτυξιακά έργα">The development pipeline</h4><p data-el="Η ανάπλαση της μαρίνας και του λιμανιού και τα μεγάλα έργα σε εξέλιξη.">Marina and port redevelopment and the major projects underway.</p></div></div>
+        <div class="item"><span class="n">5</span><div><h4 data-el="Τομείς ευκαιριών">Sectors of opportunity</h4><p data-el="Τουρισμός, ακίνητα, τεχνολογία και εφοδιαστική αλυσίδα.">Tourism, real estate, technology and logistics.</p></div></div>
+        <div class="item"><span class="n">6</span><div><h4 data-el="Επιχειρώντας στη Λάρνακα">Doing business here</h4><p data-el="Ο Δήμος ως συνεργάτης: υποστήριξη, διαδικασίες και επαφές.">The Municipality as a partner: support, procedures and contacts.</p></div></div>
+        <div class="item"><span class="n">7</span><div><h4 data-el="Φορολογικά οφέλη και σύσταση εταιρείας">Tax and company formation benefits</h4><p data-el="Γιατί η Κύπρος αποτελεί ελκυστική βάση για εταιρείες και επενδυτές.">Why Cyprus is an attractive base for companies and investors.</p></div></div>
+        <div class="item"><span class="n">8</span><div><h4 data-el="Η γνώμη των ειδικών">Expert voices</h4><p data-el="Σύντομες συνεντεύξεις με φοροτεχνικούς και νομικούς για τα οφέλη της δραστηριοποίησης στην Κύπρο.">Short interviews with tax advisors and lawyers on the benefits of setting up a business in Cyprus.</p></div></div>
+        <div class="item"><span class="n">9</span><div><h4 data-el="Φωνές της τοπικής επιχειρηματικότητας">Local business voices</h4><p data-el="Σύντομες συνεντεύξεις με επιχειρηματίες και εταιρείες της Λάρνακας.">Short interviews with Larnaka entrepreneurs and companies.</p></div></div>
+
+        <div class="part"><h3 data-el="Χρήσιμο να γνωρίζετε">Must knows</h3><span class="label" data-el="Τα βασικά με μια ματιά">The essentials at a glance</span></div>
+        <div class="item"><span class="n">10</span><div><h4 data-el="Ασφάλεια">Safety and security</h4><p data-el="Ένας από τους πιο ασφαλείς τόπους για ζωή και επιχειρηματικότητα στην Ευρώπη.">One of the safest places to live and do business in Europe.</p></div></div>
+        <div class="item"><span class="n">11</span><div><h4 data-el="Τουριστικές επενδύσεις">Tourism investment</h4><p data-el="Ευκαιρίες στη φιλοξενία και την τουριστική οικονομία.">Opportunities in hospitality and the visitor economy.</p></div></div>
+        <div class="item"><span class="n">12</span><div><h4 data-el="Ποιότητα υπηρεσιών">Quality of services</h4><p data-el="Επαγγελματικές, δημόσιες και καθημερινές υπηρεσίες υψηλού επιπέδου.">Professional, public and everyday services that work.</p></div></div>
+        <div class="item"><span class="n">13</span><div><h4 data-el="Γρήγορο διαδίκτυο">Fast internet</h4><p data-el="Αξιόπιστη συνδεσιμότητα υψηλών ταχυτήτων για επιχειρήσεις και εξ αποστάσεως εργασία.">Reliable high speed connectivity for business and remote work.</p></div></div>
+
+        <div class="part"><h3 data-el="Ζωή">Live</h3><span class="label" data-el="Μετεγκατάσταση και τρόπος ζωής">Relocation and lifestyle</span></div>
+        <div class="item"><span class="n">14</span><div><h4 data-el="Οδηγός μετεγκατάστασης">Relocation guide</h4><p data-el="Σχολεία, υγεία και άδειες διαμονής.">Schools, healthcare and residency.</p></div></div>
+        <div class="item"><span class="n">15</span><div><h4 data-el="Ζωή δίπλα στη θάλασσα">Living by the sea</h4><p data-el="Φοινικούδες, Μακένζι, εκδηλώσεις και καθημερινότητα.">Finikoudes, Mackenzie, events and everyday life.</p></div></div>
+
+        <div class="part"><h3 data-el="Ελεύθερος χρόνος">Leisure</h3><span class="label" data-el="Δραστηριότητες και εμπειρίες">Things to do and experiences</span></div>
+        <div class="item"><span class="n">16</span><div><h4 data-el="Πάρκα και χώροι πρασίνου">Parks and green spaces</h4><p data-el="Χώροι για περίπατο, παιχνίδι και χαλάρωση σε όλη την πόλη.">Places to walk, play and unwind across the city.</p></div></div>
+        <div class="item"><span class="n">17</span><div><h4 data-el="Αγορές">Shopping</h4><p data-el="Το εμπορικό κέντρο και τα καταστήματα της πόλης.">The mall and the city&#x27;s shopping centres.</p></div></div>
+        <div class="item"><span class="n">18</span><div><h4 data-el="Καταδύσεις">Diving</h4><p data-el="Με το ναυάγιο Zenobia, μια από τις πιο γνωστές καταδύσεις ναυαγίων στον κόσμο.">Including the Zenobia, one of the world&#x27;s best known wreck dives.</p></div></div>
+        <div class="item"><span class="n">19</span><div><h4 data-el="Θαλάσσια σπορ">Watersports</h4><p data-el="Ιστιοπλοΐα, κουπί και πολλά ακόμη κατά μήκος της ακτής.">Sailing, paddling and more along the coast.</p></div></div>
+        <div class="item"><span class="n">20</span><div><h4 data-el="Kite surfing">Kite surfing</h4><p data-el="Σταθεροί άνεμοι που προσελκύουν αθλητές από όλο τον κόσμο.">Steady winds that draw riders from around the world.</p></div></div>
+
+        <div class="part"><h3 data-el="Ανακάλυψη">Discover</h3><span class="label" data-el="Κληρονομιά και μέλλον">Heritage and future</span></div>
+        <div class="item"><span class="n">21</span><div><h4 data-el="Ιστορία και πολιτισμός">Heritage and culture</h4><p data-el="Άγιος Λάζαρος, Τεκές Χαλά Σουλτάν, Αλυκή και Καμάρες.">Saint Lazarus, Hala Sultan Tekke, the Salt Lake and Kamares.</p></div></div>
+        <div class="item"><span class="n">22</span><div><h4 data-el="Το μέλλον">Looking ahead</h4><p data-el="Το όραμα της πόλης για την επόμενη δεκαετία.">The city&#x27;s vision for the next decade.</p></div></div>
+      </div><p class="note" data-el="Η τελική σειρά και η κατανομή των σελίδων συμφωνούνται με τον Δήμο μόλις οριστικοποιηθεί το περιεχόμενο. Ορισμένα θέματα ενδέχεται να συνδυαστούν σε κοινές σελίδες, ώστε το περιοδικό να παραμείνει στις 40 σελίδες.">Final running order and page allocation are agreed with the Municipality once content is confirmed. Some topics may be combined into shared spreads to stay within 40 pages.</p></div></div>
+<div class="osec"><div class="wrap"><div class="shead"><p class="label" data-el="Αντικείμενο">Scope</p><h2 data-el="Τι &lt;em&gt;περιλαμβάνεται&lt;/em&gt;">What is <em>included</em></h2></div><div class="oscope">
+        <div class="svc">
+          <div class="row"><h3 data-el="Εκδοτική ταυτότητα">Editorial identity</h3></div>
+          <ul><li data-el="Λογότυπο περιοδικού">Magazine logo</li><li data-el="Οπτική κατεύθυνση">Visual direction</li><li data-el="Τυπογραφικό σύστημα">Typography system</li><li data-el="Σελιδοποιητικό πλέγμα">Editorial grid</li><li data-el="Σύστημα εξωφύλλου για μελλοντικές εκδόσεις">Cover system for future editions</li></ul>
+          <p class="fine" data-el="Παραδίδεται με αρχεία λογοτύπου, βασικά πρότυπα σελιδοποίησης και οπτική ταυτότητα για τις επόμενες εκδόσεις.">Delivered as logo files, master layout templates and an identity foundation for recurring issues.</p>
+        </div>
+        <div class="svc">
+          <div class="row"><h3 data-el="Σχεδιασμός περιοδικού">Magazine design</h3></div>
+          <ul><li data-el="Δημιουργική διεύθυνση">Creative direction</li><li data-el="Σελιδοποίηση 40 σελίδων">Layout of 40 pages</li><li data-el="Οπτική ιεράρχηση">Visual hierarchy</li><li data-el="Επεξεργασία εικόνων">Image treatment</li><li data-el="Αρχεία έτοιμα για εκτύπωση">Print ready files</li></ul>
+          <p class="fine" data-el="Με βάση ισορροπημένη κατανομή περιεχομένου και οριστικά κείμενα.">Based on balanced content distribution and final written content.</p>
+        </div>
+        <div class="svc">
+          <div class="row"><h3 data-el="Επιμέλεια αγγλικού κειμένου">English proofreading</h3></div>
+          <ul><li data-el="Γραμματική και ορθογραφία">Grammar and spelling</li><li data-el="Γλωσσική βελτίωση">Language improvement</li><li data-el="Συνέπεια ύφους">Tone consistency</li><li data-el="Προσαρμογή τίτλων στη σελιδοποίηση">Title adaptation for layout</li></ul>
+          <p class="fine" data-el="Τα κείμενα συντάσσονται από τον Δήμο. Δεν περιλαμβάνεται πλήρης αναδιατύπωση άρθρων.">Content is written by the Municipality. Full rewriting of articles is not included.</p>
+        </div>
+        <div class="svc">
+          <div class="row"><h3 data-el="Εκτύπωση και ψηφιακή έκδοση">Print and digital</h3></div>
+          <ul><li data-el="Συντονισμός παραγωγής εκτύπωσης">Print production coordination</li><li data-el="Εκτύπωση 200 αντιτύπων">Printing of 200 copies</li><li data-el="Προεκτυπωτικές προσαρμογές">Pre press adjustments</li><li data-el="Διαδραστική ψηφιακή έκδοση">Digital interactive edition</li></ul>
+          <p class="fine" data-el="Διαχειριζόμαστε πλήρως τη συνεργασία με το τυπογραφείο. Η ψηφιακή έκδοση παραδίδεται έτοιμη για την ιστοσελίδα του Δήμου.">We manage the printing house end to end. The digital edition is ready for the Municipality's website.</p>
+        </div>
+      </div><div class="specs" aria-label="Publication specification">
+        <div class="spec"><span class="label" data-el="Σελίδες">Pages</span><strong>40</strong></div>
+        <div class="spec"><span class="label" data-el="Τιράζ">Print run</span><strong>200</strong></div>
+        <div class="spec"><span class="label" data-el="Εσωτερικό">Inner</span><strong>ArtMatte 120g</strong></div>
+        <div class="spec"><span class="label" data-el="Εξώφυλλο">Cover</span><strong>ArtMatte 350g</strong></div>
+        <div class="spec"><span class="label" data-el="Βιβλιοδεσία">Binding</span><strong data-el="Καρφίτσα">Stitched</strong></div>
+        <div class="spec"><span class="label" data-el="Γλώσσα">Language</span><strong data-el="Αγγλικά">English</strong></div>
+      </div></div></div>
+<div class="osec band"><div class="wrap"><div class="shead"><p class="label" data-el="Διαδικασία">Process</p><h2 data-el="Από την έγκριση στην &lt;em&gt;εκτύπωση&lt;/em&gt;">From approval to <em>print</em></h2></div><ol class="steps">
+        <li><h3 data-el="Ταυτότητα">Identity</h3><p data-el="Εκδοτική ταυτότητα και οπτική κατεύθυνση, με έγκριση του Δήμου.">Editorial identity and visual direction, approved by the Municipality.</p></li>
+        <li><h3 data-el="Σελιδοποίηση">Layout</h3><p data-el="Πλήρης σελιδοποίηση και των 40 σελίδων.">Full layout development across all 40 pages.</p></li>
+        <li><h3 data-el="Πρώτο προσχέδιο">First draft</h3><p data-el="Παρουσίαση του πρώτου ολοκληρωμένου προσχεδίου.">Presentation of the first complete draft.</p></li>
+        <li><h3 data-el="Διορθώσεις">Revisions</h3><p data-el="Έως δύο κύκλοι διορθώσεων.">Up to two revision rounds included.</p></li>
+        <li><h3 data-el="Παράδοση">Delivery</h3><p data-el="Τελική έγκριση, εκτύπωση και δημοσίευση της ψηφιακής έκδοσης.">Final approval, printing and launch of the digital edition.</p></li>
+      </ol><div class="timeline">
+        <p class="big" data-el="6 έως 8 &lt;em&gt;εβδομάδες&lt;/em&gt;">6 to 8 <em>weeks</em></p>
+        <p data-el="&lt;strong&gt;Από την παραλαβή του οριστικού και εγκεκριμένου περιεχομένου.&lt;/strong&gt; Όλη η επικοινωνία γίνεται μέσω ενός ορισμένου υπεύθυνου επικοινωνίας του Δήμου."><strong>From receipt of final written and approved content.</strong> All communication runs through one designated contact person at the Municipality.</p>
+      </div></div></div>
 </section>
 
 <section class="page" id="p-brief" data-key="brief" hidden>
