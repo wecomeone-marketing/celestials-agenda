@@ -66,15 +66,14 @@ nav .soon{opacity:.45;cursor:default}
 .lang{order:4;display:flex;align-items:center;gap:6px;margin-left:28px;font-size:13px;color:var(--muted)}
 .lang button{background:none;border:0;padding:6px 2px;font:600 13px var(--body);letter-spacing:.08em;color:var(--muted);cursor:pointer}
 .lang button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
-@media (min-width:1041px){nav[hidden]{display:block!important}}
-@media (max-width:1040px){
-  .menu-btn{display:block;margin-left:auto}
-  .lang{margin-left:16px}
-  nav{position:absolute;top:64px;left:0;right:0;margin:0;background:var(--paper);border-bottom:1px solid var(--rule)}
-  nav ul{flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px}
-  nav li a,nav li .soon{display:block;padding:14px 0;font-family:var(--display);font-size:26px;color:var(--ink);border-bottom:1px solid var(--rule)}
-  nav a.on{box-shadow:none;color:var(--accent-ink)}
-}
+/* Hamburger menu: at 1040px and below, or whenever the menu does not fit on one line (set by the script) */
+html:not(.compact) nav[hidden]{display:block!important}
+.compact .menu-btn{display:block;margin-left:auto}
+.compact .lang{margin-left:16px}
+.compact nav{position:absolute;top:64px;left:0;right:0;margin:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.compact nav ul{flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px}
+.compact nav li a,.compact nav li .soon{display:block;padding:14px 0;font-family:var(--display);font-size:26px;color:var(--ink);border-bottom:1px solid var(--rule)}
+.compact nav a.on{box-shadow:none;color:var(--accent-ink)}
 @media (max-width:480px){.mast small{display:none}}
 
 /* Pills */
@@ -272,7 +271,14 @@ footer .label{color:rgba(243,239,231,.6)}
 <script>
 (function(){
   var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav'), cur='en', page='overview';
-  var mq=window.matchMedia('(max-width:1040px)');
+  var mq=window.matchMedia('(max-width:1040px)'), root=document.documentElement, langBox=document.querySelector('.lang');
+  function compact(){ return root.classList.contains('compact'); }
+  function fits(){
+    root.classList.remove('compact'); var h=nav.hidden; nav.hidden=false;
+    var ok=root.scrollWidth<=root.clientWidth && langBox.getBoundingClientRect().right<=root.clientWidth;
+    nav.hidden=h; return ok;
+  }
+  function layout(){ root.classList.toggle('compact', mq.matches || !fits()); syncMenu(); }
   var titles={en:'Larnaka Magazine Studio',el:'Larnaka: Εκδοτικό έργο'};
   var labels={en:['Menu','Close'],el:['Μενού','Κλείσιμο']};
   var pages=[].slice.call(document.querySelectorAll('.page'));
@@ -282,7 +288,7 @@ footer .label{color:rgba(243,239,231,.6)}
     nav.hidden=!open; btn.setAttribute('aria-expanded',String(open));
     btn.setAttribute('aria-label',labels[cur][open?1:0]);
   }
-  function syncMenu(){ if(mq.matches) setMenu(false); else nav.hidden=false; }
+  function syncMenu(){ if(compact()) setMenu(false); else nav.hidden=false; }
 
   function setLang(l){
     cur=l;
@@ -298,6 +304,7 @@ footer .label{color:rgba(243,239,231,.6)}
     document.getElementById('langEn').setAttribute('aria-pressed',String(l==='en'));
     btn.setAttribute('aria-label',labels[l][nav.hidden?0:1]);
     try{localStorage.setItem('lk-studio-lang',l);}catch(e){}
+    layout();
   }
 
   function show(k, scroll){
@@ -323,11 +330,12 @@ footer .label{color:rgba(243,239,231,.6)}
   document.getElementById('langEl').addEventListener('click',function(){setLang('el');});
   document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
   btn.addEventListener('click',function(){setMenu(nav.hidden);});
-  nav.addEventListener('click',function(e){ if(e.target.closest('a') && mq.matches) setMenu(false); });
-  mq.addEventListener ? mq.addEventListener('change',syncMenu) : mq.addListener(syncMenu);
+  nav.addEventListener('click',function(e){ if(e.target.closest('a') && compact()) setMenu(false); });
+  window.addEventListener('resize',layout);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
   window.addEventListener('hashchange',route);
 
-  syncMenu();
+  layout();
   try{ var s=localStorage.getItem('lk-studio-lang'); if(s==='el') setLang('el'); }catch(e){}
   route();
 })();
