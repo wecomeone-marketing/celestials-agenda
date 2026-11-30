@@ -50,30 +50,41 @@ p{margin:0}
 .bar .wrap{display:flex;align-items:center;height:64px;gap:16px}
 .mast{order:1;font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:.02em;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .mast small{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-nav{order:2;margin-left:auto}
-nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
-nav a,nav .soon{font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap}
-nav a{transition:color .2s}
-nav a:hover,nav a.on{color:var(--ink)}
-nav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
-nav .soon{opacity:.45;cursor:default}
-.menu-btn{order:3;display:none;position:relative;width:40px;height:40px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
-.menu-btn span{position:absolute;left:9px;right:9px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s,top .25s}
-.menu-btn span:nth-child(1){top:13px}.menu-btn span:nth-child(2){top:19px}.menu-btn span:nth-child(3){top:25px}
-.menu-btn[aria-expanded="true"] span:nth-child(1){top:19px;transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] span:nth-child(3){top:19px;transform:rotate(-45deg)}
-.lang{order:4;display:flex;align-items:center;gap:6px;margin-left:28px;font-size:13px;color:var(--muted)}
+.topnav{order:2;margin-left:auto;display:flex;gap:22px}
+.topnav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .2s}
+.topnav a:hover,.topnav a.on{color:var(--ink)}
+.topnav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+.menu-btn{order:3;display:flex;align-items:center;gap:10px;margin-left:28px;height:40px;background:none;border:0;padding:0 2px;color:var(--ink);font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.menu-btn .bars{position:relative;width:20px;height:14px;flex:none}
+.menu-btn .bars span{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s,top .25s}
+.menu-btn .bars span:nth-child(1){top:0}.menu-btn .bars span:nth-child(2){top:6px}.menu-btn .bars span:nth-child(3){top:12px}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .bars span:nth-child(3){top:6px;transform:rotate(-45deg)}
+.lang{order:4;display:flex;align-items:center;gap:6px;margin-left:24px;font-size:13px;color:var(--muted)}
 .lang button{background:none;border:0;padding:6px 2px;font:600 13px var(--body);letter-spacing:.08em;color:var(--muted);cursor:pointer}
 .lang button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
-/* Hamburger menu: at 1040px and below, or whenever the menu does not fit on one line (set by the script) */
-html:not(.compact) nav[hidden]{display:block!important}
-.compact .menu-btn{display:block;margin-left:auto}
-.compact .lang{margin-left:16px}
-.compact nav{position:absolute;top:64px;left:0;right:0;margin:0;background:var(--paper);border-bottom:1px solid var(--rule)}
-.compact nav ul{flex-direction:column;gap:0;padding:8px clamp(16px,4vw,40px) 16px}
-.compact nav li a,.compact nav li .soon{display:block;padding:14px 0;font-family:var(--display);font-size:26px;color:var(--ink);border-bottom:1px solid var(--rule)}
-.compact nav a.on{box-shadow:none;color:var(--accent-ink)}
+/* Stages panel (hamburger) */
+.panel{position:absolute;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 24px 40px -24px rgba(0,0,0,.28);max-height:calc(100vh - 64px);overflow-y:auto}
+.bar .panel .wrap{display:block;height:auto;padding-block:28px 32px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel .pmain{display:none;margin-bottom:32px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.pgroup .label{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.panel li a,.panel li .soon{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--display);font-size:20px;line-height:1.2;color:var(--ink)}
+.pmain li:first-child a{border-top:1px solid var(--ink)}
+.panel .sn{font-size:15px;color:var(--accent-ink);min-width:22px}
+.panel li .soon{opacity:.4;cursor:default}
+.panel li a{transition:color .2s}
+.panel li a:hover,.panel li a.on{color:var(--accent-ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:auto;align-self:center;flex:none}
+.dot.approved{background:var(--ok)}
+.plegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:12px;color:var(--muted)}
+.plegend span{display:inline-flex;align-items:center;gap:8px}
+.plegend .dot{margin:0}
+@media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mast small{display:none}}
+@media (max-width:720px){.topnav{display:none}.menu-btn{margin-left:auto}.lang{margin-left:16px}.panel .pmain{display:block}}
+@media (max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.mast small{display:none}}
 
 /* Pills */
@@ -198,8 +209,9 @@ footer .label{color:rgba(243,239,231,.6)}
 <header class="bar">
   <div class="wrap">
     <a class="mast" href="#overview">Larnaka <small data-el="Εκδοτικό έργο">Editorial project</small></a>
-    <nav id="nav" hidden><ul><li><a href="#overview" data-page="overview" data-el="Επισκόπηση">Overview</a></li><li><a href="#brief" data-page="brief" data-el="Δημιουργικό Brief">Creative Brief</a></li><li><span class="soon" aria-disabled="true" title="Coming next"><span data-el="Λογότυπο">Masthead</span></span></li></ul></nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="topnav" aria-label="Main"><a href="#overview" data-page="overview" data-el="Επισκόπηση">Overview</a><a href="#brief" data-page="brief" data-el="Δημιουργικό Brief">Creative Brief</a></nav>
+    <nav class="panel" id="nav" aria-label="Stages" hidden><div class="wrap"><ul class="pmain"><li><a href="#overview" data-page="overview"><span class="sn"></span><span data-el="Επισκόπηση">Overview</span></a></li><li><a href="#brief" data-page="brief"><span class="sn">01</span><span data-el="Δημιουργικό Brief">Creative Brief</span><i class="dot"></i></a></li></ul><div class="pgrid"><div class="pgroup"><p class="label" data-el="Εκδοτική ταυτότητα">Editorial identity</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">02</span><span data-el="Λογότυπο">Masthead</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">03</span><span data-el="Οπτική κατεύθυνση">Visual Direction</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">04</span><span data-el="Τυπογραφία">Typography</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">05</span><span data-el="Σελιδοποιητικό πλέγμα">Editorial Grid</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">06</span><span data-el="Σύστημα εξωφύλλου">Cover System</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Επιμέλεια αγγλικού κειμένου">English proofreading</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">07</span><span data-el="Περιεχόμενο και επιμέλεια">Content and Proofreading</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Σχεδιασμός περιοδικού">Magazine design</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">08</span><span data-el="Σελιδοποίηση περιοδικού">Magazine Layout</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">09</span><span data-el="Αρχεία εκτύπωσης">Print Ready Files</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Εκτύπωση και ψηφιακή έκδοση">Print and digital</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">10</span><span data-el="Εκτύπωση και παράδοση">Printing and Delivery</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">11</span><span data-el="Ψηφιακή έκδοση">Digital Edition</span></span></li></ul></div></div><p class="plegend"><span><i class="dot"></i><span data-el="Υπό έγκριση">In review</span></span><span><i class="dot approved"></i><span data-el="Εγκρίθηκε">Approved</span></span><span data-el="Κάθε στάδιο ανοίγει μόλις εγκριθεί το προηγούμενο.">Each stage opens once the previous one is approved.</span></p></div></nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span data-el="Στάδια">Stages</span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" id="langEl">GR</button><span aria-hidden="true">|</span><button type="button" id="langEn" class="on">ENG</button></div>
   </div>
 </header>
@@ -274,24 +286,13 @@ footer .label{color:rgba(243,239,231,.6)}
 <script>
 (function(){
   var btn=document.getElementById('menuBtn'), nav=document.getElementById('nav'), cur='en', page='overview';
-  var mq=window.matchMedia('(max-width:1040px)'), root=document.documentElement, langBox=document.querySelector('.lang');
-  function compact(){ return root.classList.contains('compact'); }
-  function fits(){
-    root.classList.remove('compact'); var h=nav.hidden; nav.hidden=false;
-    var ok=root.scrollWidth<=root.clientWidth && langBox.getBoundingClientRect().right<=root.clientWidth;
-    nav.hidden=h; return ok;
-  }
-  function layout(){ root.classList.toggle('compact', mq.matches || !fits()); syncMenu(); }
   var titles={en:'Larnaka Magazine Studio',el:'Larnaka: Εκδοτικό έργο'};
-  var labels={en:['Menu','Close'],el:['Μενού','Κλείσιμο']};
   var pages=[].slice.call(document.querySelectorAll('.page'));
   var keys=pages.map(function(p){return p.dataset.key;});
 
   function setMenu(open){
     nav.hidden=!open; btn.setAttribute('aria-expanded',String(open));
-    btn.setAttribute('aria-label',labels[cur][open?1:0]);
   }
-  function syncMenu(){ if(compact()) setMenu(false); else nav.hidden=false; }
 
   function setLang(l){
     cur=l;
@@ -305,16 +306,14 @@ footer .label{color:rgba(243,239,231,.6)}
     document.getElementById('langEn').classList.toggle('on',l==='en');
     document.getElementById('langEl').setAttribute('aria-pressed',String(l==='el'));
     document.getElementById('langEn').setAttribute('aria-pressed',String(l==='en'));
-    btn.setAttribute('aria-label',labels[l][nav.hidden?0:1]);
     try{localStorage.setItem('lk-studio-lang',l);}catch(e){}
-    layout();
   }
 
   function show(k, scroll){
     if(keys.indexOf(k)<0) k='overview';
     page=k;
     pages.forEach(function(p){p.hidden = p.dataset.key!==k;});
-    nav.querySelectorAll('a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===k);});
+    document.querySelectorAll('header a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===k);});
     if(scroll!==false) window.scrollTo(0,0);
   }
 
@@ -333,12 +332,12 @@ footer .label{color:rgba(243,239,231,.6)}
   document.getElementById('langEl').addEventListener('click',function(){setLang('el');});
   document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
   btn.addEventListener('click',function(){setMenu(nav.hidden);});
-  nav.addEventListener('click',function(e){ if(e.target.closest('a') && compact()) setMenu(false); });
-  window.addEventListener('resize',layout);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !nav.hidden){ setMenu(false); btn.focus(); } });
+  document.addEventListener('click',function(e){ if(!nav.hidden && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
   window.addEventListener('hashchange',route);
 
-  layout();
+  setMenu(false);
   try{ var s=localStorage.getItem('lk-studio-lang'); if(s==='el') setLang('el'); }catch(e){}
   route();
 })();
