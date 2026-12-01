@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Quotation | Hegemonic Project Games | Wecomeone Marketing And Comms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,900;1,300&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --paper: #f7f5f2;
+    --white: #ffffff;
+    --mint: #00e8b0;
+    --deep: #00c49a;
+    --muted: #6b6b6b;
+    --line: #e4e0da;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  em.accent {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    text-transform: none;
+    color: var(--mint);
+  }
+
+  /* Header */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 40px 24px 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 72px;
+  }
+  .logo {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--mint); }
+  .ref {
+    font-size: 13px;
+    color: #a8a8a8;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 14px;
+    color: var(--mint);
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(44px, 8vw, 84px); margin-bottom: 24px; }
+  .hero h1 em.accent { display: block; font-size: 0.6em; margin-top: 8px; }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #2a2a2a;
+  }
+  .hero-meta .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #8c8c8c;
+    margin-bottom: 6px;
+  }
+  .hero-meta .value { font-size: 15px; color: var(--white); }
+  .hero-meta .big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--mint);
+    line-height: 1;
+  }
+
+  /* Sections */
+  main { padding: 64px 24px; }
+  section { margin-bottom: 72px; }
+  .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    color: var(--deep);
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+  section h2 { font-size: clamp(32px, 5vw, 48px); margin-bottom: 20px; }
+  section p.lead { font-size: 18px; margin-bottom: 28px; }
+  .nowrap { white-space: nowrap; }
+  p + p { margin-top: 12px; }
+
+  /* Tables */
+  .table {
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--ink);
+    color: var(--white);
+    text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 13px;
+    padding: 14px 18px;
+  }
+  td {
+    padding: 18px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 15px;
+  }
+  td.service { font-weight: 600; width: 26%; }
+  td.desc { color: var(--muted); }
+  th.r, td.r { text-align: right; white-space: nowrap; }
+  tr.total td {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+  }
+  tr.total td.r { color: var(--mint); }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  /* Steps */
+  .steps { display: grid; gap: 16px; }
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px;
+  }
+  .step .n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--deep);
+    line-height: 1;
+  }
+  .step h3 { font-size: 22px; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Payment cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+  }
+  .card.dark { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .card .pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--deep);
+  }
+  .card.dark .pct { color: var(--mint); }
+  .card .amt { font-weight: 600; margin: 8px 0 6px; }
+  .card .when { font-size: 14px; color: var(--muted); }
+  .card.dark .when { color: #a8a8a8; }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #a8a8a8;
+    padding: 56px 24px;
+    font-size: 14px;
+  }
+  footer .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+  footer h3 { color: var(--white); font-size: 28px; margin-bottom: 12px; }
+  footer a { color: var(--mint); text-decoration: none; }
+  footer .small { margin-top: 40px; padding-top: 24px; border-top: 1px solid #2a2a2a; font-size: 12px; }
+
+  @media (max-width: 640px) {
+    .topbar { margin-bottom: 48px; }
+    th, td { padding: 12px; font-size: 14px; }
+    td.service { width: auto; }
+    .hide-sm { display: none; }
+  }
+  @media print {
+    body { background: var(--white); }
+    .hero, footer, th, tr.total td, .card.dark {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    section { page-break-inside: avoid; margin-bottom: 40px; }
+    main { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">we<span>comeone</span></div>
+      <div class="ref">1 December 2026</div>
+    </div>
+    <div class="eyebrow">Quotation</div>
+    <h1>Analytics and Tracking Setup <em class="accent">for Hegemonic Project Games</em></h1>
+    <div class="hero-meta">
+      <div>
+        <div class="label">Prepared for</div>
+        <div class="value">Dimitra Issari<br>Head of Marketing &amp; Community<br>Hegemonic Project Games</div>
+      </div>
+      <div>
+        <div class="label">Prepared by</div>
+        <div class="value">Wecomeone Marketing And Comms</div>
+      </div>
+      <div>
+        <div class="label">Total investment</div>
+        <div class="big">&euro;1,150</div>
+        <div class="value">plus VAT, about 2 weeks from access</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section>
+      <div class="num">01</div>
+      <h2>Overview</h2>
+      <p class="lead">Our initial check showed that the Google Analytics tag on hegemonicproject.com <span class="nowrap">(G-MCWY2PCYZW)</span> sends no data to Google, even after a visitor accepts cookies.</p>
+      <p>The most likely cause is the CookieYes plugin, which runs in its older legacy mode and appears to block Analytics and Google Tag Manager. This quotation covers confirming and fixing that, plus the related tracking you asked about, so every part of your marketing data works together and meets GDPR requirements.</p>
+    </section>
+
+    <section>
+      <div class="num">02</div>
+      <h2>Scope and cost</h2>
+      <p class="lead">Each part is priced at our rate of &euro;50 per hour. All prices exclude VAT.</p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th class="hide-sm">What it includes</th>
+              <th class="r">Hours</th>
+              <th class="r">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="service">GA4 diagnosis and fix</td>
+              <td class="desc hide-sm">Confirm the cause, fix the GA4 tag, set up WooCommerce e-commerce tracking for purchases, revenue and transactions</td>
+              <td class="r">8</td>
+              <td class="r">&euro;400</td>
+            </tr>
+            <tr>
+              <td class="service">Cookie consent and Google Consent Mode</td>
+              <td class="desc hide-sm">Move CookieYes to its current mode, GDPR compliant banner and categories, Google Consent Mode v2</td>
+              <td class="r">4</td>
+              <td class="r">&euro;200</td>
+            </tr>
+            <tr>
+              <td class="service">Google Tag Manager setup and check</td>
+              <td class="desc hide-sm">Review the container, remove duplicate tags, check the Google Ads tag, organise all tags in one place</td>
+              <td class="r">4</td>
+              <td class="r">&euro;200</td>
+            </tr>
+            <tr>
+              <td class="service">Meta Pixel and Conversions API</td>
+              <td class="desc hide-sm">Set up and check the Pixel and Conversions API, including e-commerce events, linked to consent</td>
+              <td class="r">5</td>
+              <td class="r">&euro;250</td>
+            </tr>
+            <tr>
+              <td class="service">Testing and confirmation report</td>
+              <td class="desc hide-sm">Test orders, live checks across all platforms, short report after 7 days of real data</td>
+              <td class="r">2</td>
+              <td class="r">&euro;100</td>
+            </tr>
+            <tr class="total">
+              <td>Total</td>
+              <td class="hide-sm"></td>
+              <td class="r">23</td>
+              <td class="r">&euro;1,150</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">03</div>
+      <h2>Timeline</h2>
+      <p class="lead">Work starts once we have all the access listed below. Setup is complete within about one week, followed by 7 days of live data before the final report.</p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Part</th><th class="r">Estimated duration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="service">GA4 diagnosis and fix, including WooCommerce</td><td class="r">3 to 4 working days</td></tr>
+            <tr><td class="service">Cookie consent and Google Consent Mode</td><td class="r">1 to 2 working days</td></tr>
+            <tr><td class="service">Google Tag Manager setup and check</td><td class="r">1 to 2 working days</td></tr>
+            <tr><td class="service">Meta Pixel and Conversions API</td><td class="r">2 working days</td></tr>
+            <tr><td class="service">Testing and confirmation report</td><td class="r">7 days of live data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Some parts run in parallel, so the total is shorter than the sum of the durations.</p>
+    </section>
+
+    <section>
+      <div class="num">04</div>
+      <h2>Testing and confirmation</h2>
+      <p class="lead">Every part is tested before handover and confirmed with real data afterwards.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3>Test orders</h3><p>Orders on the WooCommerce shop to check that purchases, revenue and transactions reach GA4 and Meta correctly.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>Live checks</h3><p>GA4 DebugView and Realtime, Google Tag Assistant and Meta Events Manager test events.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>Consent checks</h3><p>Tests with cookies accepted and declined, to confirm tags behave correctly in each case.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h3>Confirmation report</h3><p>After 7 days of real data, showing what is tracked and that the numbers match your WooCommerce orders.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">05</div>
+      <h2>Access we need</h2>
+      <p class="lead">Please grant access to hello@wecomeone.me on each platform below. We never need your passwords.</p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Access level</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="service">WordPress</td><td>Administrator user</td></tr>
+            <tr><td class="service">Google Analytics (GA4)</td><td>Editor on the property</td></tr>
+            <tr><td class="service">Google Tag Manager</td><td>Publish on the container</td></tr>
+            <tr><td class="service">Meta Business Portfolio</td><td>Admin access, including the Pixel/dataset and ad account</td></tr>
+            <tr><td class="service">Google Ads</td><td>Standard access, to check conversion tracking</td></tr>
+            <tr><td class="service">CookieYes account</td><td>Access to the account, if one exists</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">We take a full backup of the website before making any changes.</p>
+    </section>
+
+    <section>
+      <div class="num">06</div>
+      <h2>Payment terms</h2>
+      <div class="cards">
+        <div class="card dark">
+          <div class="pct">50%</div>
+          <div class="amt">&euro;575 plus VAT</div>
+          <div class="when">On acceptance, before work starts</div>
+        </div>
+        <div class="card">
+          <div class="pct">50%</div>
+          <div class="amt">&euro;575 plus VAT</div>
+          <div class="when">On delivery of the confirmation report</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">07</div>
+      <h2>Ongoing support</h2>
+      <p class="lead">No ongoing fee is required. If you need further changes or support later, we charge &euro;50 per hour, agreed in advance.</p>
+      <p>CookieYes may charge a monthly fee depending on your website traffic. This would be a third party cost paid directly by you, and we will confirm it once we have access.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h3>Let's <em class="accent">get it working</em></h3>
+        <p>Questions about this quotation? We're happy to go through it on a short call.</p>
+      </div>
+      <div>
+        <p><a href="mailto:hello@wecomeone.me">hello@wecomeone.me</a><br>
+        <a href="tel:+35799007611">+357 99007611</a><br>
+        <a href="https://wecomeone.me">wecomeone.me</a></p>
+      </div>
+      <div>
+        <p>Agiou Lazarou 40<br>6020, Larnaka, Cyprus</p>
+      </div>
+    </div>
+    <div class="small">A.A. MARKETING AND COMMS LTD, trading as Wecomeone Marketing And Comms. Registration HE444177.</div>
+  </div>
+</footer>
+
+</body>
+</html>
